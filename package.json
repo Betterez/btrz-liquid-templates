@@ -1,6 +1,6 @@
 {
   "name": "btrz-liquid-templates",
-  "version": "2.5.0",
+  "version": "2.5.0-cu-86bcrquc9.1",
   "description": "Extension and helpers for liquid templates to deal with our data and other things we need to encapsulate",
   "main": "src/index.js",
   "scripts": {
@@ -9,7 +9,7 @@
     "preversion": "npm test",
     "postversion": "git push origin main && git push --tags",
     "version": "git tag $1",
-    "prepare": "git config core.hooksPath .githooks"
+    "prepare": "git rev-parse --is-inside-work-tree >/dev/null 2>&1 && git config core.hooksPath .githooks || true"
   },
   "repository": {
     "type": "git",
