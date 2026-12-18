@@ -712,6 +712,39 @@ and some more here`,
     });
   });
 
+  it("should render an empty string when the t tag value is undefined", async () => {
+    const tpl = require("../src/index");
+    const template = `{
+      "content": [
+        "{% t fare.lexiconKeys.description %}",
+        "{% t fare.lexiconKeys.description | upcase %}"
+      ]
+    }`;
+    const documentDefinition = await tpl.processToObj(template, Object.assign({}, data, {fare: {lexiconKeys: {}}}));
+    assert.deepStrictEqual(documentDefinition, {
+      "content": [
+        "",
+        ""
+      ]
+    });
+  });
+
+  it("should render an empty string when the localizer has no value for the key", async () => {
+    const tpl = require("../src/index");
+    const template = `{
+      "content": [
+        "{% t 'unknownKey' %}"
+      ]
+    }`;
+    const localizer = {get: () => undefined};
+    const documentDefinition = await tpl.processToObj(template, Object.assign({}, data, {localizer}));
+    assert.deepStrictEqual(documentDefinition, {
+      "content": [
+        ""
+      ]
+    });
+  });
+
   it("should return a text tag with escaped tabs", async () => {
     const tpl = require("../src/index");
     const template = `{
